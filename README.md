@@ -61,6 +61,7 @@ device fingerprint full: Xiaomi/pearl/pearl:15/AQ3A.240812.001/V816.0.3.0:user/r
 
 ## 更新
 
+- **v1.3.9** 修复安卓17问题
 - **v1.3.8** 修复 hook 全部跳过的问题
 - **v1.3.7** 修复 v1.3.6 传感器 hook 全部装不上的问题：hook 安全判据从「映射当前可写」改为「能否 mprotect 成私有可写」
 - **v1.3.6** 修复 v1.3.5 装完重启后系统起不来的问题：hook 从 zygote 阶段移到目标 App 进程内；PLT 广播限制到 8 个候选库；inline hook 前先确认目标地址可写

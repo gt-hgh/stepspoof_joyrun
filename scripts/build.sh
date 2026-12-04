@@ -1,5 +1,6 @@
 #!/bin/bash
-# Build and package Zygisk module in WSL
+# 在 WSL 中编译并打包 Zygisk 模块
+# 用法: bash build.sh
 set -euo pipefail
 
 NDK="${ANDROID_NDK_R27D:-$HOME/android/android-ndk-r27d}"
@@ -7,13 +8,13 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 OUT="$ROOT/build"
 DIST="$ROOT/dist"
 MODID="stepspoof_joyrun"
-VER="v1.3.8"
+VER="v1.3.9"
 
 echo "[*] NDK   = $NDK"
 echo "[*] ROOT  = $ROOT"
 
 if [ ! -x "$NDK/ndk-build" ]; then
-  echo "[!] ndk-build not found: $NDK/ndk-build"
+  echo "[!] ndk-build 不存在: $NDK/ndk-build"
   exit 1
 fi
 
@@ -30,7 +31,7 @@ mkdir -p "$OUT" "$DIST"
 
 SO="$OUT/libs/arm64-v8a/libstepspoof.so"
 if [ ! -f "$SO" ]; then
-  echo "[!] build failed, $SO not found"
+  echo "[!] 编译失败，未找到 $SO"
   exit 1
 fi
 echo "[*] built: $SO ($(stat -c%s "$SO") bytes)"
@@ -43,13 +44,6 @@ cp "$ROOT/module.prop" "$STAGE/module.prop"
 cp "$ROOT/META-INF/com/google/android/update-binary" "$STAGE/META-INF/com/google/android/"
 cp "$ROOT/META-INF/com/google/android/updater-script" "$STAGE/META-INF/com/google/android/"
 cp "$SO" "$STAGE/zygisk/arm64-v8a.so"
-
-# service.sh: sync user-0 config to user-999 on boot
-if [ -f "$ROOT/service.sh" ]; then
-  cp "$ROOT/service.sh" "$STAGE/service.sh"
-  chmod 0755 "$STAGE/service.sh"
-  echo "[*] service.sh included"
-fi
 
 # KSU WebUI
 if [ -d "$ROOT/webroot" ]; then
